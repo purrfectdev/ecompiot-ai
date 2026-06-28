@@ -29,6 +29,8 @@ import { ProjectDecisionCard } from "@/components/projects/project-decision-card
 import { buildProductBrief } from "@/lib/validation/product-brief";
 import { ProductBriefCard } from "@/components/projects/product-brief-card";
 import { SourcingCalculatorCard } from "@/components/projects/sourcing-calculator-card";
+import { getInvestmentReadiness } from "@/lib/validation/investment-readiness";
+import { InvestmentReadinessCard } from "@/components/projects/investment-readiness-card";
 
 type ProjectDetailPageProps = {
   params: Promise<{
@@ -242,6 +244,11 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
     opportunityScore: latestReport?.opportunity_score ?? null,
   });
 
+  const investmentReadiness = getInvestmentReadiness({
+    decision: projectDecision,
+    coverage: researchCoverage,
+  });
+
   const productBrief = latestReportDetail
     ? buildProductBrief({
         report: latestReportDetail,
@@ -413,7 +420,20 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
 
         {!validationLoadError ? (
           <>
+            <EvidenceSummary summary={evidenceSummary} />
+
+            {projectId ? (
+              <ResearchCoverageChecklist
+                coverage={researchCoverage}
+                projectId={projectId}
+              />
+            ) : null}
+
+            <ProjectMetricsSummary summary={projectMetrics} />
+
             <ProjectDecisionCard decision={projectDecision} />
+
+            <InvestmentReadinessCard readiness={investmentReadiness} />
 
             {productBrief ? <ProductBriefCard brief={productBrief} /> : null}
 
@@ -427,17 +447,6 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
                 adCostPerOrder: 8,
               }}
             />
-
-            <EvidenceSummary summary={evidenceSummary} />
-
-            {projectId ? (
-              <ResearchCoverageChecklist
-                coverage={researchCoverage}
-                projectId={projectId}
-              />
-            ) : null}
-
-            <ProjectMetricsSummary summary={projectMetrics} />
           </>
         ) : null}
 
