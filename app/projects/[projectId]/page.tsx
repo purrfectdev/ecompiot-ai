@@ -31,6 +31,8 @@ import { ProductBriefCard } from "@/components/projects/product-brief-card";
 import { SourcingCalculatorCard } from "@/components/projects/sourcing-calculator-card";
 import { getInvestmentReadiness } from "@/lib/validation/investment-readiness";
 import { InvestmentReadinessCard } from "@/components/projects/investment-readiness-card";
+import { getFinancialViability } from "@/lib/validation/financial-viability";
+import { FinancialViabilityCard } from "@/components/projects/financial-viability-card";
 
 type ProjectDetailPageProps = {
   params: Promise<{
@@ -249,6 +251,11 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
     coverage: researchCoverage,
   });
 
+  const financialViability = getFinancialViability({
+    metrics: projectMetrics,
+    readiness: investmentReadiness,
+  });
+
   const productBrief = latestReportDetail
     ? buildProductBrief({
         report: latestReportDetail,
@@ -434,6 +441,8 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
             <ProjectDecisionCard decision={projectDecision} />
 
             <InvestmentReadinessCard readiness={investmentReadiness} />
+
+            <FinancialViabilityCard viability={financialViability} />
 
             {productBrief ? <ProductBriefCard brief={productBrief} /> : null}
 

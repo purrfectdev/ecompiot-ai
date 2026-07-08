@@ -8,6 +8,7 @@ type MetricRange = {
 
 export type ProjectMetricsSummary = {
   competitorPriceRange: MetricRange | null;
+  competitorAveragePrice: number | null;
   competitorAverageRating: number | null;
   competitorReviewCountTotal: number | null;
 
@@ -25,6 +26,7 @@ export type ProjectMetricsSummary = {
 
   suppliers: {
     count: number;
+    averageUnitPrice: number | null;
     moqRange: MetricRange | null;
     unitPriceRange: MetricRange | null;
     leadTimes: string[];
@@ -159,6 +161,7 @@ export function getProjectMetricsSummary(
 
   return {
     competitorPriceRange: getRange(competitorPrices),
+    competitorAveragePrice: average(competitorPrices),
     competitorAverageRating: average(competitorRatings),
     competitorReviewCountTotal:
       competitorReviewCounts.length > 0
@@ -179,6 +182,7 @@ export function getProjectMetricsSummary(
 
     suppliers: {
       count: supplierValidations.length,
+      averageUnitPrice: average(supplierUnitPrices),
       moqRange: getRange(supplierMoqs),
       unitPriceRange: getRange(supplierUnitPrices),
       leadTimes: supplierLeadTimes,
