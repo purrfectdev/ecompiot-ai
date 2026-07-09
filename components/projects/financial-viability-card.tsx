@@ -113,7 +113,7 @@ export function FinancialViabilityCard({ viability }: Props) {
       {viability.blockedByReadiness && (
         <div className="mb-6 rounded-xl border border-amber-500/20 bg-amber-500/10 p-4">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-400" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
 
             <div>
               <p className="font-medium text-amber-200">
