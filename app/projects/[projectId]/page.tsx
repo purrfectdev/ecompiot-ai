@@ -33,6 +33,8 @@ import { getInvestmentReadiness } from "@/lib/validation/investment-readiness";
 import { InvestmentReadinessCard } from "@/components/projects/investment-readiness-card";
 import { getFinancialViability } from "@/lib/validation/financial-viability";
 import { FinancialViabilityCard } from "@/components/projects/financial-viability-card";
+import { getInvestmentReport } from "@/lib/validation/investment-report";
+import { InvestmentReportCard } from "@/components/projects/investment-report-card";
 
 type ProjectDetailPageProps = {
   params: Promise<{
@@ -254,6 +256,13 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   const financialViability = getFinancialViability({
     metrics: projectMetrics,
     readiness: investmentReadiness,
+  });
+
+  const investmentReport = getInvestmentReport({
+    opportunityScore: latestReport?.opportunity_score ?? null,
+    decision: projectDecision,
+    readiness: investmentReadiness,
+    financial: financialViability,
   });
 
   const productBrief = latestReportDetail
@@ -559,6 +568,8 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
             ))}
           </div>
         </section>
+
+        <InvestmentReportCard report={investmentReport} />
 
         {projectId ? (
           <p className="mt-6 text-xs text-slate-600">Project ID: {projectId}</p>

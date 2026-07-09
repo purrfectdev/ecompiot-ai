@@ -13,26 +13,11 @@ import {
 } from "lucide-react";
 
 import type { FinancialViability } from "@/lib/validation/financial-viability";
+import { formatCurrency, formatPercent } from "@/lib/utils/format";
 
 type Props = {
   viability: FinancialViability;
 };
-
-function formatCurrency(value: number | null) {
-  if (value === null) {
-    return "--";
-  }
-
-  return `$${value.toFixed(2)}`;
-}
-
-function formatPercent(value: number | null) {
-  if (value === null) {
-    return "--";
-  }
-
-  return `${value.toFixed(1)}%`;
-}
 
 export function FinancialViabilityCard({ viability }: Props) {
   const recommendation = viability.blockedByReadiness
