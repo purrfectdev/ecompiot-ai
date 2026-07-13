@@ -35,6 +35,8 @@ import { getFinancialViability } from "@/lib/validation/financial-viability";
 import { FinancialViabilityCard } from "@/components/projects/financial-viability-card";
 import { getInvestmentReport } from "@/lib/validation/investment-report";
 import { InvestmentReportCard } from "@/components/projects/investment-report-card";
+import { buildExportReport } from "@/lib/export/export-report";
+import { ExportActionsBar } from "@/components/projects/export-actions-bar";
 
 type ProjectDetailPageProps = {
   params: Promise<{
@@ -314,6 +316,22 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
     );
   }
 
+  const exportReport = buildExportReport({
+    project: {
+      id: project.id,
+      name: project.name,
+    },
+    validations,
+    evidenceSummary,
+    researchCoverage,
+    projectMetrics,
+    projectDecision,
+    investmentReadiness,
+    financialViability,
+    investmentReport,
+    productBrief,
+  });
+
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100">
       <div className="mx-auto max-w-5xl px-6 py-10 lg:py-14">
@@ -570,6 +588,8 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
         </section>
 
         <InvestmentReportCard report={investmentReport} />
+
+        <ExportActionsBar report={exportReport} />
 
         {projectId ? (
           <p className="mt-6 text-xs text-slate-600">Project ID: {projectId}</p>
