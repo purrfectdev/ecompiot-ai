@@ -6,6 +6,7 @@ import {
   SourcingInput,
 } from "@/lib/validation/sourcing-calculator";
 import { TrendingUp } from "lucide-react";
+import { formatCurrency, formatNumber } from "@/lib/utils/format";
 
 export function SourcingCalculatorCard({
   defaultInput,
@@ -82,15 +83,15 @@ export function SourcingCalculatorCard({
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <ResultCard
           label="Gross margin"
-          value={`${result.grossMargin.toFixed(1)}%`}
+          value={`${formatNumber(result.grossMargin)}%`}
         />
         <ResultCard
           label="Gross profit"
-          value={`$${result.grossProfit.toFixed(2)}`}
+          value={`$${formatCurrency(result.grossProfit)}`}
         />
         <ResultCard
           label="Break-even CPA"
-          value={`$${result.breakEvenCPA.toFixed(2)}`}
+          value={`$${formatCurrency(result.breakEvenCPA)}`}
         />
         <ResultCard
           label="Status"

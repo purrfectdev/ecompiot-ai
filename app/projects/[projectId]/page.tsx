@@ -472,17 +472,6 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
             <FinancialViabilityCard viability={financialViability} />
 
             {productBrief ? <ProductBriefCard brief={productBrief} /> : null}
-
-            <SourcingCalculatorCard
-              defaultInput={{
-                productPrice: projectMetrics.competitorPriceRange?.max ?? 29.99,
-                productCost: projectMetrics.suppliers.unitPriceRange?.min ?? 10,
-                shippingCost: 4,
-                packagingCost: 1,
-                platformFeeRate: 0.1,
-                adCostPerOrder: 8,
-              }}
-            />
           </>
         ) : null}
 
@@ -588,6 +577,17 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
         </section>
 
         <InvestmentReportCard report={investmentReport} />
+
+        <SourcingCalculatorCard
+          defaultInput={{
+            productPrice: projectMetrics.competitorPriceRange?.max ?? 29.99,
+            productCost: projectMetrics.suppliers.unitPriceRange?.min ?? 10,
+            shippingCost: 4,
+            packagingCost: 1,
+            platformFeeRate: 0.1,
+            adCostPerOrder: 8,
+          }}
+        />
 
         <ExportActionsBar report={exportReport} />
 

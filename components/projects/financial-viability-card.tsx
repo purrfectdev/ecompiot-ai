@@ -14,35 +14,42 @@ import {
 
 import type { FinancialViability } from "@/lib/validation/financial-viability";
 import { formatCurrency, formatPercent } from "@/lib/utils/format";
+import {
+  getFinancialRecommendationLabel,
+  getPreliminaryLabel,
+} from "@/lib/display-label";
 
 type Props = {
   viability: FinancialViability;
 };
 
 export function FinancialViabilityCard({ viability }: Props) {
+  const recommendationLabel = getFinancialRecommendationLabel(
+    viability.recommendation,
+  );
   const recommendation = viability.blockedByReadiness
     ? {
-        label: "Preliminary",
+        label: getPreliminaryLabel(),
         color: "text-sky-200",
         bg: "bg-sky-500/10",
         border: "border-sky-500/30",
       }
     : viability.recommendation === "profitable"
       ? {
-          label: "Profitable",
+          label: recommendationLabel,
           color: "text-emerald-200",
           bg: "bg-emerald-500/10",
           border: "border-emerald-500/30",
         }
       : viability.recommendation === "borderline"
         ? {
-            label: "Borderline",
+            label: recommendationLabel,
             color: "text-amber-200",
             bg: "bg-amber-500/10",
             border: "border-amber-500/30",
           }
         : {
-            label: "Not Profitable",
+            label: recommendationLabel,
             color: "text-rose-200",
             bg: "bg-rose-500/10",
             border: "border-rose-500/30",

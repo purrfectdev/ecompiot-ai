@@ -10,31 +10,11 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-
-function formatMoney(value: number | null) {
-  if (value === null) {
-    return "—";
-  }
-
-  return `$${value.toFixed(2)}`;
-}
-
-function formatRange(
-  range: {
-    min: number;
-    max: number;
-  } | null,
-) {
-  if (!range) {
-    return "Not collected yet";
-  }
-
-  if (range.min === range.max) {
-    return formatMoney(range.min);
-  }
-
-  return `${formatMoney(range.min)} – ${formatMoney(range.max)}`;
-}
+import {
+  formatCurrentValue,
+  formatRange,
+  formatCurrency,
+} from "@/lib/utils/format";
 
 function ListCard({
   title,
@@ -96,7 +76,7 @@ export function ProductBriefCard({ brief }: { brief: ProductBrief }) {
           </span>
 
           <span className="rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-300">
-            Opportunity {brief.opportunityScore}/10
+            Opportunity {formatCurrentValue(brief.opportunityScore)}/10
           </span>
 
           <span className="rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-xs font-semibold capitalize text-slate-300">
@@ -124,13 +104,17 @@ export function ProductBriefCard({ brief }: { brief: ProductBrief }) {
       <div className="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           label="Competitor price"
-          value={formatRange(brief.competitorPriceRange)}
+          value={formatRange(brief.competitorPriceRange, {
+            formatter: formatCurrency,
+          })}
           icon={<DollarSign size={18} />}
         />
 
         <MetricCard
           label="Supplier unit cost"
-          value={formatRange(brief.supplierUnitPriceRange)}
+          value={formatRange(brief.supplierUnitPriceRange, {
+            formatter: formatCurrency,
+          })}
           icon={<Package size={18} />}
         />
 
@@ -138,7 +122,7 @@ export function ProductBriefCard({ brief }: { brief: ProductBrief }) {
           label="Supplier MOQ"
           value={
             brief.supplierMoqRange
-              ? `${brief.supplierMoqRange.min} – ${brief.supplierMoqRange.max}`
+              ? `${formatCurrentValue(brief.supplierMoqRange.min)} – ${formatCurrentValue(brief.supplierMoqRange.max)}`
               : "Not collected yet"
           }
           icon={<ClipboardList size={18} />}

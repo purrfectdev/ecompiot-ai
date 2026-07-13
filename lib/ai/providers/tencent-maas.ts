@@ -91,11 +91,6 @@ export class TencentMaasProvider implements ProductResearchProvider {
 
     const guardedAnalysis = applyResearchGuardrails(analysis);
 
-    console.log(
-      "Product research analysis:",
-      JSON.stringify(guardedAnalysis, null, 2),
-    );
-
     return guardedAnalysis;
   }
 }

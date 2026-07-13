@@ -5,9 +5,10 @@
  * a concise executive report for the project.
  */
 
-import type { ProjectDecisionResult } from "./project-decision";
-import type { InvestmentReadiness } from "./investment-readiness";
+import { getInvestmentReadinessLabel } from "../display-label";
 import type { FinancialViability } from "./financial-viability";
+import type { InvestmentReadiness } from "./investment-readiness";
+import type { ProjectDecisionResult } from "./project-decision";
 
 export type InvestmentReport = {
   executiveSummary: string;
@@ -29,19 +30,6 @@ export type InvestmentReport = {
 
   finalRecommendation: string;
 };
-
-function getReadinessLabel(readiness: InvestmentReadiness["readiness"]) {
-  switch (readiness) {
-    case "ready":
-      return "Ready";
-
-    case "almost_ready":
-      return "Almost Ready";
-
-    default:
-      return "Not Ready";
-  }
-}
 
 export function getInvestmentReport({
   opportunityScore,
@@ -80,7 +68,7 @@ export function getInvestmentReport({
 
     readiness: {
       score: readiness.score,
-      status: getReadinessLabel(readiness.readiness),
+      status: getInvestmentReadinessLabel(readiness.readiness),
     },
     financial: {
       grossMargin: financial.estimatedGrossMargin,

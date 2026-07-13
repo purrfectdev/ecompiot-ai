@@ -5,6 +5,7 @@
  */
 
 import { AlertTriangle, CheckCircle2, Clock3, TrendingUp } from "lucide-react";
+import { getInvestmentReadinessLabel } from "@/lib/display-label";
 
 import type { InvestmentReadiness } from "@/lib/validation/investment-readiness";
 
@@ -16,7 +17,7 @@ export function InvestmentReadinessCard({ readiness }: Props) {
   const status =
     readiness.readiness === "ready"
       ? {
-          label: "Ready",
+          label: getInvestmentReadinessLabel(readiness.readiness),
           color: "text-emerald-200",
           bg: "bg-emerald-500/10",
           border: "border-emerald-500/30",
@@ -24,14 +25,14 @@ export function InvestmentReadinessCard({ readiness }: Props) {
         }
       : readiness.readiness === "almost_ready"
         ? {
-            label: "Almost Ready",
+            label: getInvestmentReadinessLabel(readiness.readiness),
             color: "text-amber-200",
             bg: "bg-amber-500/10",
             border: "border-amber-500/30",
             icon: Clock3,
           }
         : {
-            label: "Not Ready",
+            label: getInvestmentReadinessLabel(readiness.readiness),
             color: "text-rose-200",
             bg: "bg-rose-500/10",
             border: "border-rose-500/30",

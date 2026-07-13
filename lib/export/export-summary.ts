@@ -10,6 +10,7 @@
  */
 
 import type { ProjectExport } from "./export-report";
+import { formatNumber } from "../utils/format";
 
 export function buildExecutiveSummary(report: ProjectExport) {
   const { overview, analysis, appendix } = report;
@@ -50,7 +51,7 @@ Financial
 Estimated Gross Margin:
 ${
   financial.estimatedGrossMargin !== null
-    ? `${financial.estimatedGrossMargin.toFixed(1)}%`
+    ? `${formatNumber(financial.estimatedGrossMargin)}%`
     : "--"
 }
 

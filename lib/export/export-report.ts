@@ -61,11 +61,8 @@ export type ProjectExport = {
     exportedAt: string;
     exportType: "project-intelligence";
   };
-
   overview: ProjectOverview;
-
   analysis: ProjectAnalysis;
-
   appendix: ProjectAppendix;
 };
 
@@ -74,23 +71,14 @@ type BuildProjectExportInput = {
     id: string;
     name: string;
   };
-
   validations: ProductValidation[];
-
   evidenceSummary: EvidenceSummary;
-
   researchCoverage: ResearchCoverage;
-
   projectMetrics: ProjectMetricsSummary;
-
   projectDecision: ProjectDecisionResult;
-
   investmentReadiness: InvestmentReadiness;
-
   financialViability: FinancialViability;
-
   investmentReport: InvestmentReport;
-
   productBrief: ProductBrief | null;
 };
 

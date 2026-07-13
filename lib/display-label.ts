@@ -13,7 +13,6 @@
 
 import type { InvestmentReadinessStatus } from "@/lib/validation/investment-readiness";
 import type { FinancialRecommendation } from "@/lib/validation/financial-viability";
-import type { ValidationStatus } from "@/lib/supabase/validation-types";
 
 export function getInvestmentReadinessLabel(status: InvestmentReadinessStatus) {
   switch (status) {
@@ -31,6 +30,10 @@ export function getInvestmentReadinessLabel(status: InvestmentReadinessStatus) {
   }
 }
 
+export function getPreliminaryLabel() {
+  return "Preliminary";
+}
+
 export function getFinancialRecommendationLabel(
   recommendation: FinancialRecommendation,
 ) {
@@ -46,24 +49,5 @@ export function getFinancialRecommendationLabel(
 
     default:
       return recommendation;
-  }
-}
-
-export function getValidationStatusLabel(status: ValidationStatus) {
-  switch (status) {
-    case "not_started":
-      return "Not Started";
-
-    case "in_progress":
-      return "In Progress";
-
-    case "validated":
-      return "Validated";
-
-    case "rejected":
-      return "Rejected";
-
-    default:
-      return status;
   }
 }

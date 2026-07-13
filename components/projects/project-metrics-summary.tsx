@@ -7,22 +7,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { ProjectMetricsSummary } from "@/lib/validation/project-metrics";
-
-function formatRange(
-  range: { min: number; max: number } | null,
-  prefix = "",
-  suffix = "",
-) {
-  if (!range) {
-    return "No data yet";
-  }
-
-  if (range.min === range.max) {
-    return `${prefix}${range.min.toFixed(2)}${suffix}`;
-  }
-
-  return `${prefix}${range.min.toFixed(2)}–${prefix}${range.max.toFixed(2)}${suffix}`;
-}
+import { formatRange, formatCurrency } from "@/lib/utils/format";
 
 function formatNumber(value: number | null, digits = 2) {
   if (value === null) {
@@ -68,7 +53,9 @@ export function ProjectMetricsSummary({
         <MetricCard
           icon={<DollarSign size={19} />}
           label="Competitor price range"
-          value={formatRange(summary.competitorPriceRange, "$")}
+          value={formatRange(summary.competitorPriceRange, {
+            formatter: formatCurrency,
+          })}
           detail="Amazon and Shopify competitor records"
         />
 
@@ -78,7 +65,7 @@ export function ProjectMetricsSummary({
           value={
             summary.competitorAverageRating === null
               ? "No data yet"
-              : `${summary.competitorAverageRating.toFixed(1)} / 5`
+              : `${formatNumber(summary.competitorAverageRating)} / 5`
           }
           detail={
             summary.competitorReviewCountTotal === null
@@ -103,9 +90,7 @@ export function ProjectMetricsSummary({
           detail={
             summary.adTests.averageCtr === null
               ? "Add CTR, CPC, and CPA metrics"
-              : `CTR ${summary.adTests.averageCtr.toFixed(
-                  2,
-                )}% · CPC $${formatNumber(
+              : `CTR ${formatCurrency(summary.adTests.averageCtr)}% · CPC $${formatNumber(
                   summary.adTests.averageCpc,
                   2,
                 )} · CPA $${formatNumber(summary.adTests.averageCpa, 2)}`
@@ -136,10 +121,9 @@ export function ProjectMetricsSummary({
           detail={
             summary.suppliers.count === 0
               ? "No supplier samples yet"
-              : `Unit price ${formatRange(
-                  summary.suppliers.unitPriceRange,
-                  "$",
-                )}`
+              : `Unit price ${formatRange(summary.suppliers.unitPriceRange, {
+                  formatter: formatCurrency,
+                })}`
           }
         />
 

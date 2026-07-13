@@ -7,7 +7,7 @@ import { ClipboardList, ChevronRight } from "lucide-react";
 
 import type { InvestmentReport } from "@/lib/validation/investment-report";
 
-import { formatCurrency } from "@/lib/utils/format";
+import { formatCurrency, formatNumber } from "@/lib/utils/format";
 
 type Props = {
   report: InvestmentReport;
@@ -45,7 +45,7 @@ export function InvestmentReportCard({ report }: Props) {
           <p className="text-sm text-slate-400">Market Opportunity</p>
 
           <p className="mt-3 text-3xl font-bold text-white">
-            {report.marketOpportunity.score ?? "--"}
+            {report.marketOpportunity.score}
             <span className="ml-1 text-lg text-slate-500">/10</span>
           </p>
 
